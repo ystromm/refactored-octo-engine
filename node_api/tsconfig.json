@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "outDir": "./dist"
+  },
+  "extends": "@tsconfig/node24/tsconfig.json",
+  "include": ["src/**/*", "test/**/*"],
+  "baseUrl": "./",  
+  "exclude": ["node_modules", "dist"]
+}

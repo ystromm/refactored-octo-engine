@@ -1,0 +1,25 @@
+import buildApp from "../src/app";
+import { FastifyInstance } from "fastify";
+import { describe, it, before, after } from "node:test";
+import assert from "assert";
+
+describe("GET /health HTTP", () => {
+  let app: FastifyInstance;
+
+  before(async () => {
+    app = await buildApp({ logger: false });
+  });
+
+  after(async () => {
+    await app.close();
+  });
+
+  it("GET /healthcheck returns status 200", async () => {
+    const response = await app.inject({
+      method: "GET",
+      url: "/healthcheck",
+    });
+
+    assert.strictEqual(response.statusCode, 200);
+  });
+});
