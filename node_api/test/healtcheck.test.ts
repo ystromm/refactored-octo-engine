@@ -21,5 +21,8 @@ describe("GET /health HTTP", () => {
     });
 
     assert.strictEqual(response.statusCode, 200);
+    assert.partialDeepStrictEqual(await response.json(), {
+      hunky: "dory",
+    });
   });
 });

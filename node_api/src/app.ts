@@ -34,14 +34,17 @@ export default async function buildApp(
         response: {
           200: {
             description: "Everything is fine",
-            type: "string",
-            example: "OK",
+            type: "object",
+            properties: {
+              hunky: { type: "string", example: "dory" },
+            },
+            example: { hunky: "dory" },
           },
         },
       },
     },
-    async (_request, _reply) => {
-      return { hunky: "dory" };
+    async (_request, reply) => {
+        reply.send({ hunky: "dory" });
     }
   );
 
