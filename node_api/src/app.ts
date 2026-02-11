@@ -1,6 +1,8 @@
 import fastify from "fastify";
 import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUi from "@fastify/swagger-ui";
+import healthcheck from "./healthcheck";
+import user from "./user";
 
 const defaultOptions = {
   logger: true,
@@ -14,7 +16,7 @@ export default async function buildApp(
   server.register(fastifySwagger, {
     exposeRoute: true,
     openapi: {
-      info: { title: "API", version: "1.0.0" },
+      info: { title: "User API", version: "1.0.0" },
       servers: [{ url: "http://localhost:8080" }],
       components: {
         securitySchemes: {
@@ -27,26 +29,8 @@ export default async function buildApp(
     routePrefix: "/docs",
   });
 
-  server.get(
-    "/healthcheck",
-    {
-      schema: {
-        response: {
-          200: {
-            description: "Everything is fine",
-            type: "object",
-            properties: {
-              hunky: { type: "string", example: "dory" },
-            },
-            example: { hunky: "dory" },
-          },
-        },
-      },
-    },
-    async (_request, reply) => {
-        reply.send({ hunky: "dory" });
-    }
-  );
+  server.register(healthcheck);
+  server.register(user);
 
   return server;
 }
