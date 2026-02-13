@@ -1,6 +1,7 @@
 <!-- A table of users -->
 <script setup lang="ts">
 import { ref, onMounted, watch } from "vue";
+import { config } from "@/config";
 
 interface User {
   id: string;
@@ -25,7 +26,7 @@ async function fetchUsers() {
       limit: String(limit.value),
       offset: String(offset.value),
     });
-    const res = await fetch(`/digg/user?${params}`);
+    const res = await fetch(`${config.apiBaseUrl}/digg/user?${params}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     users.value = data.users ?? [];
