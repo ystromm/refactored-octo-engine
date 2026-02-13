@@ -3,7 +3,7 @@ import { FastifyInstance } from "fastify";
 import { describe, it, before, after } from "node:test";
 import assert from "assert";
 
-describe("GET /health HTTP", () => {
+describe("GET /healthcheck HTTP", () => {
   let app: FastifyInstance;
 
   before(async () => {
@@ -21,7 +21,7 @@ describe("GET /health HTTP", () => {
     });
 
     assert.strictEqual(response.statusCode, 200);
-    assert.partialDeepStrictEqual(await response.json(), {
+    assert.deepStrictEqual(await response.json(), {
       hunky: "dory",
     });
   });

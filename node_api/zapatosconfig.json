@@ -1,0 +1,6 @@
+{
+  "db": {
+    "connectionString": "postgres://app:{{PGPASSWORD}}@localhost:5432/app"
+  },
+  "outDir": "./src"
+}
