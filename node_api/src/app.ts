@@ -1,6 +1,7 @@
 import fastify from "fastify";
 import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUi from "@fastify/swagger-ui";
+import fastifyCors from "@fastify/cors";
 import type { Pool } from "pg";
 import pg from "pg";
 import healthcheck from "./routes/healthcheck";
@@ -22,6 +23,12 @@ export default async function buildApp(
   options: Partial<typeof defaultOptions> = {}
 ) {
   const server = fastify({ ...options });
+
+  server.register(fastifyCors, {
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  });
 
   const pool = new pg.Pool({
     connectionString: process.env.DATABASE_URL,
