@@ -39,6 +39,7 @@ export default async function (
               },
               limit: { type: "number" },
               offset: { type: "number" },
+              total: { type: "number" },
             },
             optional: {
               limit: { type: "number" },
@@ -59,8 +60,9 @@ export default async function (
       const users = await db
         .select("users", db.all, { limit, offset })
         .run(request.server.pool);
+      const total = await db.count("users", db.all).run(request.server.pool);
       const nextOffset = users.length < limit ? null : offset + users.length;
-      reply.send({ users, limit, offset: nextOffset });
+      reply.send({ users, limit, offset: nextOffset, total });
     }
   );
 

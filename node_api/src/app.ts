@@ -36,11 +36,11 @@ export default async function buildApp(
     openapi: {
       info: { title: "User API", version: "1.0.0" },
       servers: [{ url: "http://localhost:8080" }],
-      components: {
-        securitySchemes: {
-          apiKey: { type: "apiKey", in: "header", name: "Authorization" },
-        },
-      },
+    //   components: {
+    //     securitySchemes: {
+    //       apiKey: { type: "apiKey", in: "header", name: "Authorization" },
+    //     },
+    //   },
     },
   });
   server.register(fastifySwaggerUi, {
