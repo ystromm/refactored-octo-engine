@@ -1,4 +1,10 @@
+# Ignore everything by default
 *
+# For multi-stage Dockerfile: need source to build
+!pom.xml
+!src
+!README.md
+# For pre-built image (e.g. Dockerfile.jvm): need target artifacts
 !target/*-runner
 !target/*-runner.jar
 !target/lib/*
