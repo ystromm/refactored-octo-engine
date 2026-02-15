@@ -11,8 +11,8 @@ docker compose build
 docker compose up
 ```
 
-Frontend should be available at [localhost](http://localhost).
-Swagger is avauiable at [http://localhost:8080/q/swagger-ui/#/](http://localhost:8080/q/swagger-ui/#/).
+Frontend should be available at [http://localhost](http://localhost).
+Swagger is available at [http://localhost:8080/q/swagger-ui/#/](http://localhost:8080/q/swagger-ui/#/).
 
 ## Vue + Fastify/NodeJS + Postgres
 
@@ -24,7 +24,7 @@ docker compose up
 ````
 
 Frontend should be available at [localhost](http://localhost).
-Swagger is available at [localhost:8080](http://localhost:8080/docs).
+Swagger is available at [http://localhost:8080/docs](http://localhost:8080/docs).
 
 ## Zapatos notes
 
