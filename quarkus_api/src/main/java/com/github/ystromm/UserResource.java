@@ -47,6 +47,7 @@ public class UserResource {
     @Produces(MediaType.APPLICATION_JSON)    
     public UsersPageResponse listUsers(@RestQuery("limit") int limit,
     @RestQuery("offset") int offset) {
+        // TODO: Validate limit and offset
         int start = Math.min(users.size(), offset);
         int end = Math.min(users.size(), start + limit);
         List<UserResponse> userResponses = this.users.subList(start, end);
