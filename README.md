@@ -16,7 +16,7 @@ Swagger is available at [http://localhost:8080/q/swagger-ui/#/](http://localhost
 
 ## Vue + Fastify/NodeJS + Postgres
 
-Comment the qarkus sectins and uncomment the the NodeJS section in docker compose.
+Comment out the qarkus section and uncomment the the NodeJS section in `docker-compose.yml`.
 
 ```
 docker compose build
