@@ -10,6 +10,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import org.jboss.resteasy.reactive.RestQuery;
 import com.github.ystromm.UserResponse;
 import com.github.ystromm.UsersPageRequest;
 import com.github.ystromm.UsersPageResponse;
@@ -23,30 +24,33 @@ import java.util.Locale;
 public class UserResource {
     static final Faker faker = new Faker(new Locale("sv", "SE"));
 
-    static UserResponse initalUser() {
-        return new UserResponse(UUID.randomUUID().toString(), faker.name().fullName(), faker.internet().emailAddress(), faker.phoneNumber().cellPhone(), faker.address().fullAddress());
+    static UserResponse fakeUser() {
+        return new UserResponse(UUID.randomUUID().toString(), 
+        faker.name().fullName(), 
+        faker.internet().emailAddress(), 
+        faker.phoneNumber().cellPhone(), 
+        faker.address().fullAddress()
+        );
     }
 
-    static List<UserResponse> initialUsers() {
+    static List<UserResponse> fakeUsers() {
         List<UserResponse> users = new ArrayList<>();
         for (int i = 0; i < 100; i++) {
-            users.add(initalUser());
+            users.add(fakeUser());
         }
         return users;
     }
 
-    private List<UserResponse> users = initialUsers();
+    private List<UserResponse> users = fakeUsers();
 
     @GET
-    @Consumes(MediaType.APPLICATION_JSON)
-    @Produces(MediaType.APPLICATION_JSON)
-    public UsersPageResponse listUsers(UsersPageRequest request) {
-        int limit = request.limit();
-        int offset = request.offset();
+    @Produces(MediaType.APPLICATION_JSON)    
+    public UsersPageResponse listUsers(@RestQuery("limit") int limit,
+    @RestQuery("offset") int offset) {
         int start = Math.min(users.size(), offset);
         int end = Math.min(users.size(), start + limit);
         List<UserResponse> userResponses = this.users.subList(start, end);
-        return new UsersPageResponse(userResponses, limit, start, users.size());
+        return new UsersPageResponse(userResponses, limit, offset, users.size());
     }
 
     @POST
