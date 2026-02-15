@@ -12,7 +12,7 @@ docker compose up
 ```
 
 Frontend should be available at [localhost](http://localhost).
-
+Swagger is avauiable at [http://localhost:8080/q/swagger-ui/#/](http://localhost:8080/q/swagger-ui/#/).
 
 ## Vue + Fastify/NodeJS + Postgres
 
